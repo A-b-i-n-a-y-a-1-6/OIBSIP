@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tribute to A.P.J. Abdul Kalam</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      font-family: 'Montserrat', sans-serif;
+      height: 100%;
+      color: #fff;
+      scroll-behavior: smooth;
+    }
+
+    /* ---------------- Background Video ---------------- */
+    #bg-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      min-width: 100%;
+      min-height: 100%;
+      object-fit: cover;
+      z-index: -2;
+    }
+    /* Overlay for readability */
+    .overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: -1;
+    }
+
+    /* ---------------- Header ---------------- */
+    header {
+      text-align: center;
+      padding: 4rem 1rem 2rem;
+      animation: fadeIn 2s ease;
+    }
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #fff;
+      animation: typing 5s steps(40, end), blink 1s step-end infinite alternate;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 3px solid #fff;
+      display: inline-block;
+    }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes blink { 50% { border-color: transparent } }
+    header p {
+      font-size: 1.3rem;
+      margin-top: 10px;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* ---------------- Container ---------------- */
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      margin-bottom: 50px;
+      backdrop-filter: blur(8px);
+      animation: fadeInUp 1.5s ease;
+    }
+
+    @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+    @keyframes fadeInUp { from {opacity:0; transform:translateY(20px);} to {opacity:1; transform:translateY(0);} }
+
+    /* ---------------- Image Styling ---------------- */
+    .image-section {
+      text-align: center;
+      margin: 20px 0;
+    }
+    .image-section img {
+      width: 250px;
+      border-radius: 15px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.8);
+    }
+    .image-section img:hover {
+      transform: scale(1.1) rotate(1deg);
+      box-shadow: 0 6px 25px rgba(255,255,255,0.6);
+    }
+
+    /* ---------------- Section Headings ---------------- */
+    h2 {
+      margin-top: 40px;
+      color: #ffdfdf;
+      border-left: 5px solid #ff6f61;
+      padding-left: 10px;
+      font-family: 'Playfair Display', serif;
+      animation: fadeIn 1s ease;
+    }
+
+    /* ---------------- Paragraphs ---------------- */
+    p {
+      margin: 15px 0;
+      text-align: justify;
+      line-height: 1.7;
+      color: #eee;
+    }
+    p::first-letter {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #ff6f61;
+      float: left;
+      margin-right: 6px;
+    }
+
+    /* ---------------- Timeline ---------------- */
+    .timeline {
+      margin: 20px 0;
+      padding: 10px;
+    }
+    .timeline-item {
+      background: rgba(255,255,255,0.1);
+      border-left: 5px solid #6a11cb;
+      margin: 15px 0;
+      padding: 10px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .timeline-item:hover {
+      transform: translateX(10px);
+      background: rgba(255,255,255,0.2);
+    }
+    .timeline-content {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* ---------------- Quotes ---------------- */
+    .quotes {
+      text-align: center;
+      font-style: italic;
+      font-size: 1.3rem;
+      margin: 30px 0;
+      min-height: 60px;
+      transition: opacity 0.5s ease;
+      color: #ffd;
+    }
+
+    /* ---------------- Buttons ---------------- */
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      margin-top: 15px;
+      background: linear-gradient(45deg,#6a11cb,#2575fc);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(0,0,0,0.5); }
+
+    /* ---------------- Scroll-to-Top Button ---------------- */
+    #scrollTopBtn {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff6f61;
+      color: #fff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    /* ---------------- Dark Mode ---------------- */
+    .dark-mode .container { background: rgba(0,0,0,0.7); }
+    .dark-mode h2 { color: #fbc2eb; }
+    .dark-mode p::first-letter { color: #ffdfdf; }
+
+    /* ---------------- Footer ---------------- */
+    footer {
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(6px);
+    }
+    footer span {
+      animation: heartbeat 1.5s infinite;
+      color: red;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video">
+    <source src="https://www.w3schools.com/howto/rain.mp4" type="video/mp4">
+    <!-- Replace above with a Kalam tribute background video if available -->
+  </video>
+  <div class="overlay"></div>
+
+  <!-- Header -->
+  <header>
+    <h1>Tribute to A.P.J. Abdul Kalam</h1>
+    <p>The Missile Man of India & The People’s President</p>
+  </header>
+
+  <div class="container">
+
+    <!-- Image -->
+    <div class="image-section">
+      <img src="C:\Users\ABINAYA\Pictures\Screenshots\Screenshot (351).png" alt="APJ Abdul Kalam">
+    </div>
+
+    <!-- About -->
+    <h2>About</h2>
+    <p>Dr. A.P.J. Abdul Kalam (1931–2015) was one of the most respected scientists and leaders India has ever seen. Known as the "Missile Man of India" for his pivotal role in the development of ballistic missiles and launch vehicle technology, he later became the 11th President of India from 2002 to 2007.</p>
+
+    <!-- What I Adore -->
+    <h2>What I Adore</h2>
+    <p>I admire Dr. Kalam for his humility, wisdom, and unwavering dedication to inspiring the youth. Despite reaching the highest office in the country, he remained grounded and approachable. His speeches and books continue to motivate millions, teaching us to dream big and work hard to achieve them.</p>
+
+    <!-- Timeline -->
+    <h2>Timeline</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        1931 – Born in Rameswaram
+        <div class="timeline-content">Kalam was born into a humble family in Tamil Nadu, India.</div>
+      </div>
+      <div class="timeline-item">
+        1980 – Satellite Launch Vehicle
+        <div class="timeline-content">Led India’s first indigenous SLV project.</div>
+      </div>
+      <div class="timeline-item">
+        2002 – Becomes President
+        <div class="timeline-content">Served as the 11th President of India, loved as "The People’s President".</div>
+      </div>
+    </div>
+
+    <!-- Quotes -->
+    <h2>Quotes</h2>
+    <div class="quotes" id="quoteBox">"Dream, dream, dream. Dreams transform into thoughts and thoughts result in action."</div>
+    <button class="btn" onclick="nextQuote()">Show Another Quote</button>
+
+    <!-- Learn More Button -->
+    <a class="btn" href="https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam" target="_blank">Learn More</a>
+
+  </div>
+
+  <!-- Scroll-to-top -->
+  <button onclick="scrollToTop()" id="scrollTopBtn">↑</button>
+
+  <!-- Footer -->
+  <footer>
+    <p>💖 Created with <span>♥</span> and respect | Tribute Page</p>
+  </footer>
+
+  <script>
+    // Timeline toggle
+    document.querySelectorAll(".timeline-item").forEach(item => {
+      item.addEventListener("click", () => {
+        const content = item.querySelector(".timeline-content");
+        content.style.display = content.style.display === "block" ? "none" : "block";
+      });
+    });
+
+    // Quotes slider
+    const quotes = [
+      '"Dream, dream, dream. Dreams transform into thoughts and thoughts result in action."',
+      '"Excellence is a continuous process and not an accident."',
+      '"Don’t take rest after your first victory because if you fail in second, more lips are waiting to say that your first victory was just luck."',
+      '"If you want to shine like a sun, first burn like a sun."'
+    ];
+    let quoteIndex = 0;
+    function nextQuote() {
+      quoteIndex = (quoteIndex + 1) % quotes.length;
+      const quoteBox = document.getElementById("quoteBox");
+      quoteBox.style.opacity = 0;
+      setTimeout(() => {
+        quoteBox.innerHTML = quotes[quoteIndex];
+        quoteBox.style.opacity = 1;
+      }, 500);
+    }
+
+    // Scroll-to-top button
+    window.onscroll = function() {
+      const btn = document.getElementById("scrollTopBtn");
+      if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+        btn.style.display = "block";
+      } else {
+        btn.style.display = "none";
+      }
+    };
+    function scrollToTop() {
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  </script>
+</body>
+</html>
